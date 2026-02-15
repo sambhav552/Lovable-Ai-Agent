@@ -1,0 +1,185 @@
+/*
+ * Calculator UI Styles
+ * -------------------------------------------------
+ * This stylesheet defines the visual layout for the simple
+ * calculator defined in index.html. It uses CSS custom properties
+ * (variables) for colours, spacing and font‑sizes so that the theme
+ * can be tweaked easily. The layout is built with CSS Grid for the
+ * button panel and includes a responsive breakpoint for small
+ * screens (< 500px).
+ */
+
+/* -------------------------------------------------
+ * Root variables – colour palette, sizing and spacing
+ * ------------------------------------------------- */
+:root {
+  /* Colours */
+  --color-bg: #f4f4f9;               /* Page background */
+  --color-calculator-bg: #ffffff;   /* Calculator container */
+  --color-display-bg: #222222;      /* Display background */
+  --color-display-text: #ffffff;    /* Display text colour */
+  --color-button-bg: #e0e0e0;       /* General button background */
+  --color-button-text: #000000;     /* General button text colour */
+  --color-operator-bg: #ff9500;     /* Operator button background */
+  --color-operator-text: #ffffff;   /* Operator button text colour */
+  --color-button-hover: #d5d5d5;    /* Hover for normal buttons */
+  --color-operator-hover: #e68a00;  /* Hover for operator buttons */
+  --color-shadow: rgba(0, 0, 0, 0.15);
+
+  /* Typography */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-size-base: 1rem;          /* 16px */
+  --font-size-display: 2rem;       /* 32px */
+  --font-size-button: 1.25rem;     /* 20px */
+
+  /* Spacing */
+  --spacing: 0.5rem;               /* 8px */
+  --border-radius: 0.75rem;       /* 12px */
+  --box-shadow: 0 4px 12px var(--color-shadow);
+}
+
+/* -------------------------------------------------
+ * Global page styles
+ * ------------------------------------------------- */
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  color: #333;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* -------------------------------------------------
+ * Calculator container
+ * ------------------------------------------------- */
+.calculator {
+  background-color: var(--color-calculator-bg);
+  max-width: 400px;
+  width: 100%;
+  margin: auto;
+  padding: var(--spacing);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+}
+
+/* -------------------------------------------------
+ * Display area
+ * ------------------------------------------------- */
+#display {
+  background-color: var(--color-display-bg);
+  color: var(--color-display-text);
+  font-size: var(--font-size-display);
+  text-align: right;
+  padding: calc(var(--spacing) * 1.5);
+  border-radius: calc(var(--border-radius) / 2);
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  height: 3rem; /* enough height for two lines of text if needed */
+  line-height: 3rem;
+}
+
+/* -------------------------------------------------
+ * Buttons grid – CSS Grid layout
+ * ------------------------------------------------- */
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing);
+}
+
+/* -------------------------------------------------
+ * Button base style
+ * ------------------------------------------------- */
+.buttons-grid button {
+  background-color: var(--color-button-bg);
+  color: var(--color-button-text);
+  border: none;
+  border-radius: calc(var(--border-radius) / 2);
+  font-size: var(--font-size-button);
+  cursor: pointer;
+  padding: var(--spacing);
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  min-height: 3rem; /* ensures uniform height */
+}
+
+.buttons-grid button:hover,
+.buttons-grid button:focus {
+  background-color: var(--color-button-hover);
+  outline: none;
+  transform: translateY(1px);
+}
+
+/* -------------------------------------------------
+ * Operator buttons – distinguished via data-action="operator"
+ * ------------------------------------------------- */
+.buttons-grid button[data-action="operator"] {
+  background-color: var(--color-operator-bg);
+  color: var(--color-operator-text);
+}
+
+.buttons-grid button[data-action="operator"]:hover,
+.buttons-grid button[data-action="operator"]:focus {
+  background-color: var(--color-operator-hover);
+}
+
+/* -------------------------------------------------
+ * Functional buttons (clear, backspace) – optional styling
+ * ------------------------------------------------- */
+.buttons-grid button[data-action="clear"],
+.buttons-grid button[data-action="backspace"] {
+  background-color: #ff3b30; /* red for clear/backspace */
+  color: #fff;
+}
+
+.buttons-grid button[data-action="clear"]:hover,
+.buttons-grid button[data-action="backspace"]:hover,
+.buttons-grid button[data-action="clear"]:focus,
+.buttons-grid button[data-action="backspace"]:focus {
+  background-color: #e02e24;
+}
+
+/* -------------------------------------------------
+ * Disabled placeholder buttons – keep invisible but occupy space
+ * ------------------------------------------------- */
+.buttons-grid button[disabled] {
+  visibility: hidden;
+}
+
+/* -------------------------------------------------
+ * Responsive adjustments for small screens (< 500px)
+ * ------------------------------------------------- */
+@media (max-width: 500px) {
+  :root {
+    --font-size-display: 1.5rem;
+    --font-size-button: 1rem;
+    --spacing: 0.4rem;
+  }
+
+  .calculator {
+    padding: calc(var(--spacing) * 1.5);
+  }
+
+  #display {
+    padding: calc(var(--spacing) * 1.2);
+    height: 2.5rem;
+    line-height: 2.5rem;
+  }
+
+  .buttons-grid button {
+    padding: calc(var(--spacing) * 0.8);
+    min-height: 2.5rem;
+    font-size: var(--font-size-button);
+  }
+}
